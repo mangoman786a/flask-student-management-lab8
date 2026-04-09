@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Secure Upload — Student Portal{% endblock %}
+
+{% block hero %}
+<div class="hero-strip">
+  <div class="container">
+    <h1><i class="bi bi-cloud-upload-fill me-2"></i>Secure File Upload</h1>
+    <p>Task 3 — Lab 08 · Only whitelisted image types are accepted</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+  <div class="row g-4 justify-content-center">
+
+    <!-- Upload Form -->
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header-custom">
+          <i class="bi bi-upload"></i> Upload a File
+        </div>
+        <div class="card-body p-4">
+          <form method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+              <label class="form-label">
+                <i class="bi bi-file-earmark-image me-1"></i>Choose Image
+              </label>
+              <input class="form-control" type="file" name="file" accept=".png,.jpg,.jpeg,.gif" required>
+              <div class="form-text">Accepted: PNG, JPG, JPEG, GIF &middot; Max size: 2 MB</div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100">
+              <i class="bi bi-cloud-upload me-1"></i> Upload File
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Info -->
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header-custom" style="background:linear-gradient(135deg,#10b981,#0891b2)">
+          <i class="bi bi-shield-check-fill"></i> Security Applied (Task 3)
+        </div>
+        <div class="card-body p-4">
+          <div class="mb-3">
+            <h6 style="color:var(--primary);font-weight:700">
+              <i class="bi bi-1-circle-fill me-1"></i> Extension Whitelist
+            </h6>
+            <p class="text-muted" style="font-size:.87rem">
+              Only <code>png</code>, <code>jpg</code>, <code>jpeg</code>, <code>gif</code> are accepted.
+              Any attempt to upload <code>.py</code>, <code>.php</code>, <code>.exe</code> etc.
+              is rejected before the file is even touched.
+            </p>
+          </div>
+          <div class="mb-3">
+            <h6 style="color:var(--primary);font-weight:700">
+              <i class="bi bi-2-circle-fill me-1"></i> <code>secure_filename()</code>
+            </h6>
+            <p class="text-muted" style="font-size:.87rem">
+              Strips path components from the filename before saving.
+              A malicious filename like <code>../../app.py</code> becomes
+              <code>app.py</code> safely contained in the uploads folder.
+            </p>
+          </div>
+          <div>
+            <h6 style="color:var(--primary);font-weight:700">
+              <i class="bi bi-3-circle-fill me-1"></i> 2 MB Size Cap
+            </h6>
+            <p class="text-muted mb-0" style="font-size:.87rem">
+              <code>MAX_CONTENT_LENGTH = 2 * 1024 * 1024</code> in app config
+              prevents denial-of-service via oversized file uploads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

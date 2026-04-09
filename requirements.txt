@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+Flask-Bcrypt
+email-validator
+flask-talisman        
+flask-limiter         
+Werkzeug              
+python-dotenv         

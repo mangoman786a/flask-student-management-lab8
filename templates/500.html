@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}500 — Server Error{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="card mx-auto" style="max-width:480px; border-radius:20px; overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#ef4444,#b91c1c); padding:2.5rem; color:#fff;">
+      <i class="bi bi-shield-x-fill" style="font-size:4rem;opacity:.9;"></i>
+      <h1 style="font-family:'Poppins',sans-serif; font-size:5rem; font-weight:700; margin:.2rem 0;">500</h1>
+      <p style="opacity:.85; font-size:1.1rem; margin:0;">Internal Server Error</p>
+    </div>
+    <div class="card-body p-4">
+      <p class="text-muted mb-4">An unexpected error occurred. Please try again later.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary-custom">
+        <i class="bi bi-house me-1"></i> Back to Home
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+  <div class="card border-danger shadow-sm mx-auto" style="max-width:480px">
+    <div class="card-header bg-danger text-white">
+      <h4 class="mb-0">🚫 403 — Access Denied</h4>
+    </div>
+    <div class="card-body">
+      <p class="lead">You do not have permission to access this page.</p>
+      <p class="text-muted">This area is restricted to administrators only.<br>
+         Your request has been blocked by the <strong>Role-Based Access Control</strong> system.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-danger">Go Back Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

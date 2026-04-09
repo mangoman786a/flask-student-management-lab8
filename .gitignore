@@ -1,0 +1,21 @@
+# .gitignore — Task 4: Keep secrets OUT of version control
+
+# Environment secrets — NEVER commit this
+.env
+*.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files
+*.db
+instance/
+
+# Uploaded files
+static/uploads/
+
+# Virtual environment
+venv/
+env/

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard — {{ student.full_name }}{% endblock %}
+
+{% block hero %}
+<div class="hero-strip">
+    <div class="container">
+        <h1><i class="bi bi-person-circle me-2"></i>My Dashboard</h1>
+        <p>{{ student.roll_no }} &bull; {{ student.department }}</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container pb-5">
+    <div class="row g-4">
+
+        <!-- Upload Section -->
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header-custom">
+                    <i class="bi bi-cloud-upload-fill"></i> Upload Document
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+                        {{ csrf_token() and '' }}
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-file-earmark me-1"></i>Choose File</label>
+                            <input class="form-control" type="file" name="file" required
+                                accept=".png,.jpg,.jpeg,.gif,.pdf,.docx,.doc,.txt">
+                            <div class="form-text">PNG, JPG, GIF, PDF, DOCX, TXT · Max 2 MB</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">
+                            <i class="bi bi-upload me-1"></i> Upload
+                        </button>
+                    </form>
+
+                    <hr style="border-color:var(--border);margin:1.5rem 0">
+
+                    <!-- Security info -->
+                    <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:.9rem">
+                        <p class="mb-1" style="font-size:.77rem;font-weight:700;color:#15803d">
+                            <i class="bi bi-shield-check me-1"></i>Task 3 — Secure Upload
+                        </p>
+                        <ul class="mb-0" style="font-size:.75rem;color:#166534;padding-left:1.1rem">
+                            <li><code>secure_filename()</code> — path traversal blocked</li>
+                            <li>Extension whitelist enforced</li>
+                            <li>2 MB size cap</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Documents -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header-custom d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-folder2-open me-1"></i> My Documents</span>
+                    <small style="opacity:.8;font-weight:400">{{ documents|length }} file(s)</small>
+                </div>
+                <div class="card-body p-3">
+                    {% if documents %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>File Name</th>
+                                    <th>Uploaded</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for doc in documents %}
+                                <tr>
+                                    <td class="text-muted">{{ loop.index }}</td>
+                                    <td>
+                                        <i class="bi bi-file-earmark-fill me-2 text-primary"></i>
+                                        <span class="file-badge">{{ doc.original_name }}</span>
+                                    </td>
+                                    <td class="text-muted" style="font-size:.8rem">
+                                        {{ doc.uploaded_at.strftime('%b %d, %Y %H:%M') }}
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex gap-1 justify-content-center">
+                                            <a href="{{ url_for('student_download', doc_id=doc.id) }}"
+                                                class="btn btn-success-sm">
+                                                <i class="bi bi-download me-1"></i>Download
+                                            </a>
+                                            <form method="POST" action="{{ url_for('delete_document', doc_id=doc.id) }}"
+                                                onsubmit="return confirm('Delete {{ doc.original_name }}?')"
+                                                style="display:inline">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="btn btn-danger-sm">
+                                                    <i class="bi bi-trash-fill me-1"></i>Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-folder2 d-block mb-3"></i>
+                        <h6 class="text-muted">No documents yet</h6>
+                        <p class="small text-muted">Use the form on the left to upload your first document.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- RBAC info box -->
+            <div class="mt-3 p-3 rounded-3" style="background:#fff1f2;border:1.5px solid #fecdd3;font-size:.8rem">
+                <p class="mb-0" style="color:#be123c">
+                    <i class="bi bi-shield-lock-fill me-1"></i>
+                    <strong>Task 5 — RBAC:</strong> You can only see and download your own documents.
+                    Other students' files are completely hidden from your account.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

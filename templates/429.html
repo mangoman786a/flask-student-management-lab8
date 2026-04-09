@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+  <div class="card border-warning shadow-sm mx-auto" style="max-width:480px">
+    <div class="card-header bg-warning text-dark">
+      <h4 class="mb-0">⏱️ 429 — Too Many Requests</h4>
+    </div>
+    <div class="card-body">
+      <p class="lead">You have made too many login attempts.</p>
+      <p class="text-muted">The <strong>Rate Limiter</strong> (Flask-Limiter) has blocked your IP
+         for sending more than <strong>5 requests per minute</strong> to this endpoint.<br><br>
+         Please wait 60 seconds before trying again.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-warning">Go Back Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
